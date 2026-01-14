@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для Полинк 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(180deg, #f7f1ed, #e8ded8);
+      color: #3a2f2a;
+      text-align: center;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1, h2 {
+      font-weight: normal;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: #d8b4a0;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #c79a83;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 10px 0;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade {
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Приветствие -->
+  <section id="start">
+    <h1>Привет, Полинка 🤍</h1>
+    <p>Если ты здесь — значит, тебе сейчас это нужно.</p>
+    <button onclick="next('memories')">Открыть капсулу</button>
+  </section>
+
+  <!-- Воспоминания -->
+  <section id="memories" class="hidden">
+    <h2>Немного о старом добром</h2>
+
+    <div class="card fade">Помнишь когда мы были детьми и оба боялись друг друга).</div>
+    <div class="card fade">Помнишь время когда гуляли почти каждый день.</div>
+    <div class="card fade">Не забыла как было весело!</div>
+
+    <button onclick="next('support')">Дальше</button>
+  </section>
+
+  <!-- Поддержка -->
+  <section id="support" class="hidden">
+    <h2>Ты сейчас как?</h2>
+
+    <button onclick="showText('sad')">😔 Когда грустно</button>
+    <button onclick="showText('calm')">🌤️ Когда спокойно</button>
+    <button onclick="showText('happy')">😄 Когда радостно</button>
+
+    <div id="supportText" class="card hidden fade"></div>
+
+    <button onclick="next('secret')">Ещё кое-что</button>
+  </section>
+
+  <!-- Секрет -->
+  <section id="secret" class="hidden">
+    <h2>Если вдруг очень скучаешь</h2>
+    <button onclick="reveal()">Нажми</button>
+
+    <div id="secretText" class="card hidden fade">
+      Даже если между нами километры —  
+      ты не одна 🤍
+      Ты всегда можешь позвонить или  написать и я тебе отвечу!
+    </div>
+
+    <button onclick="next('end')">Финал</button>
+  </section>
+
+  <!-- Финал -->
+  <section id="end" class="hidden">
+    <h2>Напоследок</h2>
+    <p>
+      Этот сайт может пригодится в любой момент.<br>
+      Он про тебя.<br><br>
+      И он всегда будет рядом.
+    </p>
+  </section>
+
+<script>
+  function next(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function showText(type) {
+    const texts = {
+      sad: "Не забудь, ты пережила те трудности, которые не каждый может пережить и разве тебя сломит это, поплакать это не плохо, это то что иногда нужно. И помни ты со всем справишься.",
+      calm: "То самое время когда нужно сесть послушать песни BTS и погрузиться в свой внутренний мир.",
+      happy: "Внимание анекдот: Лежат в микроволновке две булочи, одна говорит о боже тут так жарко а другая ей отвечает О БОЖЕЕЕ ГОВОРЯЩАЯ БУЛОЧКА!!!"
+    };
+    const box = document.getElementById('supportText');
+    box.innerText = texts[type];
+    box.classList.remove('hidden');
+  }
+
+  function reveal() {
+    document.getElementById('secretText').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
